@@ -1,0 +1,6 @@
+{
+  "name": "Tom & Jerry: Mouse Maze",
+  "description": "A classic stealth puzzle game where Jerry collects cheese and dodges Tom's line-of-sight vision cones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --font-fredoka: "Fredoka", cursive, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at 50% 20%, #221c17 0%, #15110d 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.font-cartoon {
+  font-family: var(--font-fredoka);
+}
