@@ -74,7 +74,7 @@ export default function App() {
       setTimeSeconds(0);
     }
 
-    // Initialize Jerry & Toms
+    // Initialize hamster & robot vacuums
     eng.jerry = new Jerry(cfg.jerrySpawn.x, cfg.jerrySpawn.y);
     eng.toms = cfg.toms.map((t) => new Tom(t));
   }, []);
@@ -264,10 +264,10 @@ export default function App() {
         const raycastDistFn = (x: number, y: number, angle: number, dist: number) =>
           eng.raycastDistance(x, y, angle, dist);
 
-        // Update Jerry
+        // Update hamster
         eng.jerry.update(isWallFn, checkWallCollFn);
 
-        // Update Toms
+        // Update vacuums
         eng.toms.forEach((tom) => {
           tom.update(eng.jerry, isWallFn, raycastWallFn, raycastDistFn);
         });
@@ -313,11 +313,11 @@ export default function App() {
           }
         }
 
-        // 3. Check Caught by Tom
+        // 3. Check caught by a vacuum
         for (const tom of eng.toms) {
           const dist = Math.hypot(tom.x - eng.jerry.x, tom.y - eng.jerry.y);
           if (dist < tom.radius + eng.jerry.radius) {
-            // Jerry is caught!
+            // Hamster is caught!
             sounds.play('caught');
             setStatus('SPOTTED');
             stateTimerRef.current = 45;
@@ -457,7 +457,7 @@ export default function App() {
 
       {/* Footer Info */}
       <footer className="mt-3 text-center text-xs text-stone-500 flex flex-wrap items-center justify-center gap-2">
-        <span>Tom & Jerry: Mouse Maze · 湯姆貓與傑利鼠：起司迷宮</span>
+        <span>Mochi's Cheese Maze · 倉鼠麻糬：起司迷宮</span>
         <span aria-hidden="true">·</span>
         <span>最高紀錄: <strong className="text-amber-400 font-cartoon">{highScore}</strong> 分</span>
       </footer>

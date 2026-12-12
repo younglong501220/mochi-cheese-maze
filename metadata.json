@@ -1,6 +1,6 @@
 {
-  "name": "Tom & Jerry: Mouse Maze",
-  "description": "A classic stealth puzzle game where Jerry collects cheese and dodges Tom's line-of-sight vision cones.",
+  "name": "倉鼠麻糬：起司迷宮 (Mochi's Cheese Maze)",
+  "description": "An original stealth maze game: Mochi the hamster collects cheese while dodging the sensor cones of patrolling robot vacuums.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

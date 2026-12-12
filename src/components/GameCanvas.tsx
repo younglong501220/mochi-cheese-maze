@@ -53,15 +53,15 @@ export function renderGameScene(
     drawUnlockedHoleEffects(ctx, exitHolePos, tick);
   }
 
-  // 3. Draw Tom Vision Cones (Stealth cones with wall raycasting)
+  // 3. Draw robot vacuum sensor cones (with wall raycasting)
   toms.forEach((tom) => {
     drawVisionCone(ctx, tom, tick);
   });
 
-  // 4. Draw Jerry
+  // 4. Draw the hamster
   drawJerry(ctx, jerry, tick);
 
-  // 5. Draw Toms
+  // 5. Draw robot vacuums
   toms.forEach((tom) => {
     drawTom(ctx, tom, tick);
   });
@@ -70,7 +70,7 @@ export function renderGameScene(
   drawParticles(ctx, particles);
   drawFloatingTexts(ctx, floatingTexts);
 
-  // 7. Danger pulse if Tom is in chase mode
+  // 7. Danger pulse if a vacuum is chasing
   const anyChase = toms.some((t) => t.state === 'CHASE');
   if (anyChase) {
     ctx.save();
@@ -361,235 +361,123 @@ function drawVisionCone(ctx: CanvasRenderingContext2D, tom: Tom, tick: number) {
   ctx.restore();
 }
 
+// Mochi the hamster (original): round golden body, tiny ears, cheek pouches
 function drawJerry(ctx: CanvasRenderingContext2D, jerry: Jerry, tick: number) {
   ctx.save();
   ctx.translate(jerry.x, jerry.y);
   ctx.rotate(jerry.angle);
 
   const scamper = jerry.isMoving ? Math.sin(jerry.walkAnim) * 2.5 : 0;
-  const earWobble = jerry.isMoving ? Math.sin(jerry.walkAnim * 1.5) * 1.2 : 0;
 
-  // 1. Mouse Tail (thin pink tail curling behind)
-  ctx.strokeStyle = '#f472b6';
-  ctx.lineWidth = 2.2;
-  ctx.lineCap = 'round';
+  // Little feet
+  ctx.fillStyle = '#fda4af';
   ctx.beginPath();
-  ctx.moveTo(-11, 0);
-  const tailSway = Math.sin(tick * 0.2) * 5;
-  ctx.quadraticCurveTo(-18, tailSway, -24, tailSway * 0.5);
-  ctx.stroke();
-
-  // 2. Mouse Scampering Feet
-  ctx.fillStyle = '#fb7185';
-  // Front paws
-  ctx.beginPath();
-  ctx.ellipse(3, -9 + scamper, 3, 2, 0, 0, Math.PI * 2);
-  ctx.ellipse(3, 9 - scamper, 3, 2, 0, 0, Math.PI * 2);
-  // Hind paws
-  ctx.ellipse(-7, -9 - scamper, 3.5, 2.5, 0, 0, Math.PI * 2);
-  ctx.ellipse(-7, 9 + scamper, 3.5, 2.5, 0, 0, Math.PI * 2);
+  ctx.arc(-4, -9 + scamper * 0.4, 2.5, 0, Math.PI * 2);
+  ctx.arc(-4, 9 - scamper * 0.4, 2.5, 0, Math.PI * 2);
+  ctx.arc(6, -8 - scamper * 0.4, 2.2, 0, Math.PI * 2);
+  ctx.arc(6, 8 + scamper * 0.4, 2.2, 0, Math.PI * 2);
   ctx.fill();
 
-  // 3. Mouse Body (warm brown fur)
-  ctx.fillStyle = '#9a3412'; // Jerry's brown fur
+  // Round body (golden with cream belly patch)
+  ctx.fillStyle = '#f59e0b';
   ctx.beginPath();
-  ctx.ellipse(0, 0, jerry.radius, jerry.radius * 0.82, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 12, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#fef3c7';
+  ctx.beginPath();
+  ctx.ellipse(3, 0, 7, 6.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Back stripe
+  ctx.fillStyle = '#b45309';
+  ctx.beginPath();
+  ctx.ellipse(-5, 0, 4, 2, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Belly patch (lighter beige)
-  ctx.fillStyle = '#fed7aa';
+  // Tiny round ears
+  ctx.fillStyle = '#d97706';
   ctx.beginPath();
-  ctx.ellipse(0, 0, jerry.radius * 0.65, jerry.radius * 0.55, 0, 0, Math.PI * 2);
+  ctx.arc(5, -8, 3, 0, Math.PI * 2);
+  ctx.arc(5, 8, 3, 0, Math.PI * 2);
   ctx.fill();
 
-  // 4. Jerry's Famous Big Ears
-  // Top ear
-  ctx.fillStyle = '#9a3412';
+  // Puffy cheek pouches
+  ctx.fillStyle = '#fde68a';
   ctx.beginPath();
-  ctx.arc(-4, -11 + earWobble, 6.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#f472b6'; // Pink inside
-  ctx.beginPath();
-  ctx.arc(-4, -11 + earWobble, 4.2, 0, Math.PI * 2);
+  ctx.arc(9, -4.5, 3.2, 0, Math.PI * 2);
+  ctx.arc(9, 4.5, 3.2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Bottom ear
-  ctx.fillStyle = '#9a3412';
-  ctx.beginPath();
-  ctx.arc(-4, 11 - earWobble, 6.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#f472b6'; // Pink inside
-  ctx.beginPath();
-  ctx.arc(-4, 11 - earWobble, 4.2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 5. Whiskers
-  ctx.strokeStyle = '#431407';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(8, -2);
-  ctx.lineTo(16, -7);
-  ctx.moveTo(8, 2);
-  ctx.lineTo(16, 7);
-  ctx.moveTo(8, 0);
-  ctx.lineTo(17, 0);
-  ctx.stroke();
-
-  // 6. Eyes with shine
-  ctx.fillStyle = '#0f172a';
-  ctx.beginPath();
-  ctx.ellipse(5, -4, 2.5, 1.8, 0, 0, Math.PI * 2);
-  ctx.ellipse(5, 4, 2.5, 1.8, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(6, -4.5, 0.9, 0, Math.PI * 2);
-  ctx.arc(6, 3.5, 0.9, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 7. Cute Black Button Nose
+  // Eyes + nose
   ctx.fillStyle = '#1c1917';
   ctx.beginPath();
-  ctx.arc(11, 0, 3, 0, Math.PI * 2);
+  ctx.arc(8, -3, 1.4, 0, Math.PI * 2);
+  ctx.arc(8, 3, 1.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f472b6';
+  ctx.beginPath();
+  ctx.arc(12.5, 0, 1.6, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.restore();
 }
 
+// Dusty the robot vacuum (original): round disc, bumper, spinning side brushes, sensor eye
 function drawTom(ctx: CanvasRenderingContext2D, tom: Tom, tick: number) {
   ctx.save();
   ctx.translate(tom.x, tom.y);
   ctx.rotate(tom.angle);
 
   const isChase = tom.state === 'CHASE';
-  const walkSway = Math.sin(tom.walkAnim) * 2;
+  const r = tom.radius;
 
-  // 1. Tail (Blue-grey cat tail with white tip)
-  ctx.strokeStyle = '#475569';
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(-14, 0);
-  const tailWag = Math.sin(tick * 0.15) * (isChase ? 9 : 4);
-  ctx.quadraticCurveTo(-22, tailWag, -28, tailWag * 0.7);
-  ctx.stroke();
-
-  // Tail white tip
-  ctx.strokeStyle = '#f8fafc';
-  ctx.lineWidth = 3.5;
-  ctx.beginPath();
-  ctx.moveTo(-25, tailWag * 0.6);
-  ctx.lineTo(-28, tailWag * 0.7);
-  ctx.stroke();
-
-  // 2. White Paws
-  ctx.fillStyle = '#f8fafc';
-  ctx.beginPath();
-  ctx.ellipse(5, -12 + walkSway, 4, 3, 0, 0, Math.PI * 2);
-  ctx.ellipse(5, 12 - walkSway, 4, 3, 0, 0, Math.PI * 2);
-  ctx.ellipse(-8, -13 - walkSway, 4.5, 3.5, 0, 0, Math.PI * 2);
-  ctx.ellipse(-8, 13 + walkSway, 4.5, 3.5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 3. Tom Body (Grey-blue slate coat)
-  ctx.fillStyle = isChase ? '#334155' : '#475569';
-  ctx.beginPath();
-  ctx.ellipse(0, 0, tom.radius, tom.radius * 0.88, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // White chest patch
-  ctx.fillStyle = '#f1f5f9';
-  ctx.beginPath();
-  ctx.ellipse(2, 0, tom.radius * 0.55, tom.radius * 0.5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 4. Pointy Cat Ears
-  // Left ear
-  ctx.fillStyle = '#334155';
-  ctx.beginPath();
-  ctx.moveTo(-7, -13);
-  ctx.lineTo(-1, -22);
-  ctx.lineTo(6, -13);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#fda4af'; // Pink inner ear
-  ctx.beginPath();
-  ctx.moveTo(-5, -13);
-  ctx.lineTo(-1, -19);
-  ctx.lineTo(4, -13);
-  ctx.closePath();
-  ctx.fill();
-
-  // Right ear
-  ctx.fillStyle = '#334155';
-  ctx.beginPath();
-  ctx.moveTo(-7, 13);
-  ctx.lineTo(-1, 22);
-  ctx.lineTo(6, 13);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#fda4af'; // Pink inner ear
-  ctx.beginPath();
-  ctx.moveTo(-5, 13);
-  ctx.lineTo(-1, 19);
-  ctx.lineTo(4, 13);
-  ctx.closePath();
-  ctx.fill();
-
-  // 5. White Muzzle
-  ctx.fillStyle = '#f8fafc';
-  ctx.beginPath();
-  ctx.arc(8, -4, 4.5, 0, Math.PI * 2);
-  ctx.arc(8, 4, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 6. Whiskers
-  ctx.strokeStyle = '#0f172a';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(8, -4);
-  ctx.lineTo(19, -10);
-  ctx.moveTo(8, -2);
-  ctx.lineTo(20, -5);
-  ctx.moveTo(8, 2);
-  ctx.lineTo(20, 5);
-  ctx.moveTo(8, 4);
-  ctx.lineTo(19, 10);
-  ctx.stroke();
-
-  // 7. Eyes
-  // In chase mode: wide predatory yellow eyes
-  ctx.fillStyle = isChase ? '#eab308' : '#fef08a';
-  ctx.beginPath();
-  ctx.ellipse(6, -5, 4.2, 3.2, 0, 0, Math.PI * 2);
-  ctx.ellipse(6, 5, 4.2, 3.2, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Pupils (narrow slit in chase mode)
-  ctx.fillStyle = '#09090b';
-  ctx.beginPath();
-  if (isChase) {
-    ctx.ellipse(7.5, -5, 1.3, 3, 0, 0, Math.PI * 2);
-    ctx.ellipse(7.5, 5, 1.3, 3, 0, 0, Math.PI * 2);
-  } else {
-    ctx.arc(7, -5, 2, 0, Math.PI * 2);
-    ctx.arc(7, 5, 2, 0, Math.PI * 2);
+  // Spinning side brushes
+  const spin = tick * (isChase ? 0.6 : 0.25);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.5;
+  for (const sy of [-r * 0.75, r * 0.75]) {
+    for (let k = 0; k < 3; k++) {
+      const ang = spin + (k * Math.PI * 2) / 3;
+      ctx.beginPath();
+      ctx.moveTo(r * 0.55, sy);
+      ctx.lineTo(r * 0.55 + Math.cos(ang) * 7, sy + Math.sin(ang) * 7);
+      ctx.stroke();
+    }
   }
+
+  // Disc body
+  ctx.fillStyle = isChase ? '#7f1d1d' : '#334155';
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Top lid ring + dust bin window
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.68, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+  ctx.beginPath();
+  ctx.arc(-r * 0.25, 0, r * 0.3, 0, Math.PI * 2);
   ctx.fill();
 
-  // Eye highlights
+  // Front bumper
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(0, 0, r - 1, -Math.PI / 3, Math.PI / 3);
+  ctx.stroke();
+
+  // Sensor eye (glows red when chasing)
+  ctx.fillStyle = isChase ? '#f87171' : '#22d3ee';
+  ctx.beginPath();
+  ctx.arc(r * 0.45, 0, 3.2, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(7.5, -6, 1, 0, Math.PI * 2);
-  ctx.arc(7.5, 4, 1, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 8. Nose
-  ctx.fillStyle = '#e11d48'; // Red/pink cat nose
-  ctx.beginPath();
-  ctx.arc(13, 0, 3.2, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillRect(r * 0.45 - 0.5, -1.5, 1.5, 1.5);
 
   // 9. Alert "!" Exclamation popup
   if (isChase) {

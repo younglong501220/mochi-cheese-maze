@@ -67,7 +67,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
               </div>
 
               <div className="mt-1 flex items-center gap-1 text-[10px] text-stone-500">
-                <span>{lvl.toms.length} 隻湯姆貓 🐱</span>
+                <span>{lvl.toms.length} 台掃地機器人 🤖</span>
               </div>
             </button>
           );

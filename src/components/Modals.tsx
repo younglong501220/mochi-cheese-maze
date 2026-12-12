@@ -68,7 +68,7 @@ export const Modals: React.FC<ModalsProps> = ({
               <div>
                 <strong className="text-amber-300">視野偵測系統：</strong>
                 <p className="text-stone-400 mt-0.5">
-                  湯姆貓眼前的黃色光錐為可視範圍。利用迷宮牆壁當掩蔽，湯姆視線無法穿透牆壁！
+                  掃地機器人前方的黃色光錐是感測範圍。利用迷宮牆壁當掩蔽，機器人感測器無法穿透牆壁！
                 </p>
               </div>
             </div>
@@ -78,7 +78,7 @@ export const Modals: React.FC<ModalsProps> = ({
               <div>
                 <strong className="text-amber-300">警報與追逐：</strong>
                 <p className="text-stone-400 mt-0.5">
-                  一旦被發現，湯姆頭頂會冒出「!」並轉為加速追趕模式。迅速轉過轉角或拉開距離可擺脫追捕。
+                  一旦被發現，機器人頭頂會冒出「!」並轉為加速追趕模式。迅速轉過轉角或拉開距離可擺脫追捕。
                 </p>
               </div>
             </div>
@@ -88,7 +88,7 @@ export const Modals: React.FC<ModalsProps> = ({
               <div>
                 <strong className="text-amber-300">起司與逃生洞：</strong>
                 <p className="text-stone-400 mt-0.5">
-                  收集場上所有美味起司！吃完後老鼠逃生洞口會點亮綠色「EXIT」信號，跑進去即可通關！
+                  收集場上所有美味起司！吃完後倉鼠逃生洞口會點亮綠色「EXIT」信號，跑進去即可通關！
                 </p>
               </div>
             </div>
@@ -125,16 +125,16 @@ export const Modals: React.FC<ModalsProps> = ({
         <div className="text-center max-w-sm w-full bg-stone-900/90 border-2 border-amber-600/80 p-6 rounded-2xl shadow-2xl">
           <div className="text-4xl mb-2 animate-bounce">🧀 🐭 🐱</div>
           <h2 className="text-2xl font-black text-amber-400 font-cartoon tracking-wide mb-1">
-            Tom & Jerry
+            Mochi's Maze
           </h2>
           <p className="text-sm font-semibold text-stone-300 mb-4">
-            起司迷宮大逃殺 · Mouse Maze
+            起司迷宮大逃亡 · Cheese Maze
           </p>
 
           <div className="text-xs text-stone-300 space-y-1.5 bg-stone-800/80 p-3 rounded-xl border border-stone-700 mb-5 text-left">
             <p>🔹 <b>鍵盤：</b> WASD 或 方向鍵移動</p>
             <p>🔹 <b>手機：</b> 點擊虛擬箭頭或滑動操控</p>
-            <p>🔹 <b>任務：</b> 避開湯姆貓視線，吃光起司並鑽入逃生洞</p>
+            <p>🔹 <b>任務：</b> 避開掃地機器人視線，吃光起司並鑽入逃生洞</p>
           </div>
 
           <button
@@ -158,7 +158,7 @@ export const Modals: React.FC<ModalsProps> = ({
       <div className="absolute inset-0 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 z-40 rounded-xl">
         <div className="text-center max-w-xs w-full bg-stone-900 border border-stone-700 p-6 rounded-2xl shadow-2xl">
           <h3 className="text-xl font-bold text-amber-400 font-cartoon mb-2">遊戲暫停中</h3>
-          <p className="text-xs text-stone-400 mb-5">傑利鼠正在木板夾層中喘口氣...</p>
+          <p className="text-xs text-stone-400 mb-5">倉鼠麻糬正在木板夾層中喘口氣...</p>
 
           <div className="space-y-2">
             <button
@@ -199,7 +199,7 @@ export const Modals: React.FC<ModalsProps> = ({
             {levelTitle} 通關成功！
           </h3>
           <p className="text-xs text-stone-400 mb-4">
-            傑利鼠帶著滿滿的起司順利溜回老鼠洞！
+            倉鼠麻糬帶著滿滿的起司順利溜回倉鼠窩！
           </p>
 
           <div className="bg-stone-800/80 p-3 rounded-xl border border-stone-700 mb-5 text-sm space-y-1">
@@ -242,7 +242,7 @@ export const Modals: React.FC<ModalsProps> = ({
             恭喜！起司大師！
           </h2>
           <p className="text-xs text-stone-300 mb-4">
-            你成功突破了湯姆貓的所有巡防防線，盡情享受起司盛宴吧！
+            你成功突破了掃地機器人的所有巡防防線，盡情享受起司盛宴吧！
           </p>
 
           <div className="bg-stone-800/90 p-4 rounded-xl border border-stone-700 mb-5 text-sm space-y-2">
@@ -282,10 +282,10 @@ export const Modals: React.FC<ModalsProps> = ({
         <div className="text-center max-w-sm w-full bg-stone-900 border-2 border-red-600/80 p-6 rounded-2xl shadow-2xl">
           <div className="text-4xl mb-2">😿 🐾 ❌</div>
           <h3 className="text-2xl font-black text-red-500 font-cartoon mb-1">
-            傑利鼠被抓住了！
+            倉鼠麻糬被抓住了！
           </h3>
           <p className="text-xs text-stone-400 mb-4">
-            湯姆貓得意洋洋地把起司沒收了...
+            掃地機器人把起司通通吸走了...
           </p>
 
           <div className="bg-stone-800/90 p-3.5 rounded-xl border border-stone-700 mb-5 text-sm">

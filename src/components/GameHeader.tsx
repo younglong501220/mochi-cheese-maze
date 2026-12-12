@@ -53,7 +53,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
           </span>
           <div>
             <h1 className="text-lg md:text-xl font-bold tracking-tight text-amber-400 font-cartoon leading-tight">
-              Tom & Jerry: Mouse Maze
+              倉鼠麻糬：起司迷宮 (Mochi's Cheese Maze)
             </h1>
             <div className="flex items-center gap-2 text-xs text-stone-400">
               <span>{levelTitle}</span>

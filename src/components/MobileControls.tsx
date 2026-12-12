@@ -58,7 +58,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ onDirection }) =
       </div>
 
       <div className="text-center text-[11px] text-stone-400 mt-2">
-        觸控上方虛擬按鍵，或滑動畫面控制傑利鼠
+        觸控上方虛擬按鍵，或滑動畫面控制倉鼠麻糬
       </div>
     </div>
   );

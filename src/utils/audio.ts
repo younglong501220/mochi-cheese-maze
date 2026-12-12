@@ -67,7 +67,7 @@ class SoundManager {
         osc.start(now);
         osc.stop(now + 0.1);
       } else if (type === 'spotted') {
-        // Dramatic cartoon trumpet alert sting / violin screech
+        // Alert sting
         const osc1 = this.ctx.createOscillator();
         const osc2 = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
