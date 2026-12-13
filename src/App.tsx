@@ -410,7 +410,7 @@ export default function App() {
 
         {/* Canvas & Overlay Box */}
         <div
-          className="relative w-full max-w-[640px] mx-auto rounded-2xl overflow-hidden shadow-2xl border-2 sm:border-4 border-amber-950/80 bg-stone-950 group"
+          data-lf="frame" className="relative w-full max-w-[640px] mx-auto rounded-2xl overflow-hidden shadow-2xl border-2 sm:border-4 border-amber-950/80 bg-stone-950 group"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}

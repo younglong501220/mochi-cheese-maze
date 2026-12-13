@@ -44,7 +44,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
   };
 
   return (
-    <header className="w-full max-w-[640px] mx-auto mb-3 px-2 flex flex-col gap-2">
+    <header data-lf="keep" className="w-full max-w-[640px] mx-auto mb-3 px-2 flex flex-col gap-2">
       {/* Top row: Brand & Action Controls */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">

@@ -12,8 +12,8 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ onDirection }) =
   };
 
   return (
-    <div className="w-full max-w-[340px] mx-auto mt-2 select-none md:hidden">
-      <div className="grid grid-cols-3 grid-rows-2 gap-2 max-w-[200px] mx-auto">
+    <div data-lf="controls" className="w-full max-w-[340px] mx-auto mt-2 select-none md:hidden">
+      <div className="grid grid-cols-3 grid-rows-2 gap-2 w-[200px] max-w-full mx-auto">
         <div />
         <button
           type="button"
@@ -57,7 +57,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ onDirection }) =
         </button>
       </div>
 
-      <div className="text-center text-[11px] text-stone-400 mt-2">
+      <div data-lf="hide" className="text-center text-[11px] text-stone-400 mt-2">
         觸控上方虛擬按鍵，或滑動畫面控制倉鼠麻糬
       </div>
     </div>
